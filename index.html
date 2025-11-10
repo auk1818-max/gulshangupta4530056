@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Data Structure Programs</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f4fa;
+      color: #303048;
+    }
+    nav {
+      background: linear-gradient(90deg, #0e1e63 0%, #3a8dde 100%);
+      color: #fff;
+      padding: 0 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 58px;
+    }
+    .navbar-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+    nav ul li a:hover {
+      background: #4264f5;
+    }
+    .container {
+      display: flex;
+      height: calc(100vh - 58px);
+    }
+    aside {
+      min-width: 220px;
+      background: #1d2b64;
+      color: #fff;
+      padding: 22px 18px;
+      box-sizing: border-box;
+      border-top-right-radius: 22px;
+      border-bottom-right-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    aside h2 {
+      margin-top: 0;
+      font-size: 1.16rem;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+    }
+    #program-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-height: 68vh;
+      overflow-y: auto;
+      width: 100%;
+      scrollbar-width: thin;
+      scrollbar-color: #f357a8 #1d2b64;
+    }
+    #program-list::-webkit-scrollbar {
+      width: 7px;
+    }
+    #program-list::-webkit-scrollbar-thumb {
+      background: #f357a8;
+      border-radius: 4px;
+    }
+    #program-list::-webkit-scrollbar-track {
+      background: #1d2b64;
+    }
+    #program-list li {
+      margin-bottom: 12px;
+    }
+    #program-list button {
+      width: 100%;
+      padding: 10px 14px;
+      background: #364deb;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      transition: background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 8px rgba(38, 77, 235, 0.08);
+    }
+    #program-list button:hover, #program-list button:focus {
+      background: #f357a8;
+      outline: none;
+    }
+    main {
+      flex: 1;
+      padding: 28px 38px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      min-width: 0;
+      box-sizing: border-box;
+      border-radius: 18px;
+      margin: 30px 26px 30px 20px;
+      box-shadow: 0 6px 20px rgba(60,60,110,0.07);
+      overflow-y: auto;
+    }
+    main h2 {
+      font-size: 1.22rem;
+      margin-bottom: 14px;
+    }
+    pre#code-display,
+    #output-box {
+      background: #f4f4fa;
+      color: #1d2b64;
+      border-radius: 8px;
+      font-size: 0.97rem;
+      padding: 18px;
+      margin-bottom: 22px;
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      min-height: 50px;
+      height: auto;
+      width: 100%;
+      box-shadow: 0 2px 6px rgba(38, 77, 235, 0.05);
+      overflow-x: auto;
+    }
+    .output-section h3 {
+      font-size: 1.1rem;
+      color: #1d2b64;
+      margin: 0 0 10px 0;
+      font-weight: 600;
+    }
+
+    #output-box {
+      background: #e7ecfc;
+      color: #1d2b64;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      padding: 16px;
+      width: 100%;
+      min-height: 50px;
+      max-height: 400px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(80, 100, 230, 0.06);
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+      line-height: 1.5;
+    }
+    #output-box::-webkit-scrollbar {
+      width: 8px;
+    }
+    #output-box::-webkit-scrollbar-thumb {
+      background: #364deb;
+      border-radius: 4px;
+    }
+    #output-box::-webkit-scrollbar-track {
+      background: #d4ddf7;
+      border-radius: 4px;
+    }
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+      }
+      aside {
+        border-radius: 0;
+        min-width: unset;
+        width: 100%;
+      }
+      main {
+        margin: 0 0 14px 0;
+        border-radius: 0;
+      }
+      #program-list {
+        max-height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="navbar-title">DS PROGRAMS</div>
+  </nav>
+  <div class="container">
+    <aside>
+      <h2>Programs</h2>
+      <ul id="program-list">
+        <li><button onclick="showProgram(1)">Program 1: Array Traversal</button></li>
+        <li><button onclick="showProgram(2)">Program 2: Array Insertion</button></li>
+        <li><button onclick="showProgram(3)">Program 3: Array Deletion</button></li>
+        <li><button onclick="showProgram(4)">Program 4: Bubble Sort</button></li>
+        <li><button onclick="showProgram(5)">Program 5: Insertion Sort</button></li>
+        <li><button onclick="showProgram(6)">Program 6: Selection Sort</button></li>
+        <li><button onclick="showProgram(7)">Program 7: Merge Sort</button></li>
+        <li><button onclick="showProgram(8)">Program 8: Quick Sort</button></li>
+        <li><button onclick="showProgram(9)">Program 9: Linear Search</button></li>
+        <li><button onclick="showProgram(10)">Program 10: Binary Search</button></li>
+        <li><button onclick="showProgram(11)">Program 11: Stack (Array)</button></li>
+        <li><button onclick="showProgram(12)">Program 12: Linear Queue</button></li>
+        <li><button onclick="showProgram(13)">Program 13: Circular Queue</button></li>
+        <li><button onclick="showProgram(14)">Program 14: Linked List</button></li>
+        <li><button onclick="showProgram(15)">Program 15: Doubly Linked List</button></li>
+        <li><button onclick="showProgram(16)">Program 16: Binary Tree Insert</button></li>
+        <li><button onclick="showProgram(17)">Program 17: Binary Tree Delete</button></li>
+        <li><button onclick="showProgram(18)">Program 18: Binary Tree Search</button></li>
+        <li><button onclick="showProgram(19)">Program 19: Graph Traversal</button></li>
+      </ul>
+    </aside>
+    <main>
+      <h2 id="program-title">Select a Program</h2>
+      <pre id="code-display">// Program code will appear here.</pre>
+      <div class="output-section">
+        <h3>Output:</h3>
+        <div id="output-box">Output will appear here.</div>
+      </div>
+    </main>
+  </div>
+  <script>
+    const programs = {
+      1: { 
+        title: "Array Traversal", 
+        code: `#include <stdio.h>
+
+int main() {
+    int arr[5] = {10, 20, 30, 40, 50};
+    int i;
+    
+    printf("Array elements are:\\n");
+    
+    // Traversing the array
+    for(i = 0; i < 5; i++) {
+        printf("%d ", arr[i]);
+    }
+    
+    return 0;
+}`, 
+        output: `Array elements are:
+10 20 30 40 50` 
+      },
+      2: { 
+        title: "Array Insertion", 
+        code: `#include <stdio.h>
+
+int main() {
+    int arr[10] = {10, 20, 30, 40, 50};
+    int n = 5;
+    int i, pos, value;
+    
+    printf("Enter the position to insert (1 to %d): ", n + 1);
+    scanf("%d", &pos);
+    
+    printf("Enter the value to insert: ");
+    scanf("%d", &value);
+    
+    // Shift elements to the right
+    for (i = n - 1; i >= pos - 1; i--) {
+        arr[i + 1] = arr[i];
+    }
+    
+    // Insert the new element
+    arr[pos - 1] = value;
+    n++;
+    
+    printf("\\nArray after insertion:\\n");
+    for (i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    
+    return 0;
+}`, 
+        output: `Enter the position to insert (1 to 6): 3
+Enter the value to insert: 25
+
+Array after insertion:
+10 20 25 30 40 50` 
+      },
+      3: { 
+        title: "Array Deletion", 
+        code: `#include <stdio.h>
+
+int main() {
+    int arr[10] = {10, 20, 30, 40, 50};
+    int n = 5;
+    int i, pos;
+    
+    printf("Enter the position to delete (1 to %d): ", n);
+    scanf("%d", &pos);
+    
+    if(pos < 1 || pos > n) {
+        printf("Invalid position!\\n");
+    } else {
+        // Shift elements to the left
+        for(i = pos - 1; i < n - 1; i++) {
+            arr[i] = arr[i + 1];
+        }
+        
+        n--;
+        
+        printf("\\nArray after deletion:\\n");
+        for(i = 0; i < n; i++) {
+            printf("%d ", arr[i]);
+        }
+    }
+    
+    return 0;
+}`, 
+        output: `Enter the position to delete (1 to 5): 3
+Array after deletion:
+10 20 40 50` 
+      },
+      4: { 
+        title: "Bubble Sort", 
+        code: `#include <stdio.h>
+
+int main() {
+    int arr[100], n, i, j, temp;
+    
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+    
+    printf("Enter %d elements:\\n", n);
+    for(i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+    
+    // Bubble Sort
+    for(i = 0; i < n - 1; i++) {
+        for(j = 0; j < n - i - 1; j++) {
+            if(arr[j] > arr[j + 1]) {
+                // Swap
+                temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+    
+    printf("\\nSorted list in ascending order:\\n");
+    for(i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    
+    return 0;
+}`, 
+        output: `Enter number of elements: 5
+Enter 5 elements:
+50 20 40 10 30
+
+Sorted list in ascending order:
+10 20 30 40 50` 
+      },
+      5: { 
+        title: "Insertion Sort", 
+        code: `#include <stdio.h>
+
+int main() {
+    int arr[100], n, i, j, key;
+    
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+    
+    printf("Enter %d elements:\\n", n);
+    for(i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+    
+    // Insertion Sort
+    for(i = 1; i < n; i++) {
+        key = arr[i];
+        j = i - 1;
+        
+        while(j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        
+        arr[j + 1] = key;
+    }
+    
+    printf("\\nSorted list in ascending order:\\n");
+    for(i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    
+    return 0;
+}`, 
+        output: `Enter number of elements: 5
+Enter 5 elements:
+50 20 40 10 30
+
+Sorted list in ascending order:
+10 20 30 40 50` 
+      },
+      6: { 
+        title: "Selection Sort", 
+        code: `#include <stdio.h>
+
+int main() {
+    int arr[100], n, i, j, minIndex, temp;
+    
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+    
+    printf("Enter %d elements:\\n", n);
+    for(i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+    
+    // Selection Sort
+    for(i = 0; i < n - 1; i++) {
+        minIndex = i;
+        
+        for(j = i + 1; j < n; j++) {
+            if(arr[j] < arr[minIndex]) {
+                minIndex = j;
+            }
+        }
+        
+        temp = arr[i];
+        arr[i] = arr[minIndex];
+        arr[minIndex] = temp;
+    }
+    
+    printf("\\nSorted list in ascending order:\\n");
+    for(i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    
+    return 0;
+}`, 
+        output: `Enter number of elements: 5
+Enter 5 elements:
+50 20 40 10 30
+Sorted list in ascending order:
+10 20 30 40 50` 
+      },
+      7: { 
+        title: "Merge Sort", 
+        code: `#include <stdio.h>
+
+void merge(int arr[], int left, int mid, int right) {
+    int i, j, k;
+    int n1 = mid - left + 1;
+    int n2 = right - mid;
+    
+    int L[n1], R[n2];
+    
+    for (i = 0; i < n1; i++)
+        L[i] = arr[left + i];
+    for (j = 0; j < n2; j++)
+        R[j] = arr[mid + 1 + j];
+    
+    i = 0;
+    j = 0;
+    k = left;
+    
+    while (i < n1 && j < n2) {
+        if (L[i] <= R[j]) {
+            arr[k] = L[i];
+            i++;
+        } else {
+            arr[k] = R[j];
+            j++;
+        }
+        k++;
+    }
+    
+    while (i < n1) {
+        arr[k] = L[i];
+        i++;
+        k++;
+    }
+    
+    while (j < n2) {
+        arr[k] = R[j];
+        j++;
+        k++;
+    }
+}
+
+void mergeSort(int arr[], int left, int right) {
+    if (left < right) {
+        int mid = left + (right - left) / 2;
+        
+        mergeSort(arr, left, mid);
+        mergeSort(arr, mid + 1, right);
+        merge(arr, left, mid, right);
+    }
+}
+
+int main() {
+    int arr[100], n, i;
+    
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+    
+    printf("Enter %d elements:\\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+    
+    mergeSort(arr, 0, n - 1);
+    
+    printf("\\nSorted list in ascending order:\\n");
+    for (i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    
+    return 0;
+}`, 
+        output: `Enter number of elements: 5
+Enter 5 elements:
+50 20 40 10 30
+
+Sorted list in ascending order:
+10 20 30 40 50` 
+      },
+      8: { 
+        title: "Quick Sort", 
+        code: `#include <stdio.h>
+
+void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int partition(int arr[], int low, int high) {
+    int pivot = arr[high];
+    int i = (low - 1);
+    int j;
+    
+    for (j = low; j < high; j++) {
+        if (arr[j] <= pivot) {
+            i++;
+            swap(&arr[i], &arr[j]);
+        }
+    }
+    
+    swap(&arr[i + 1], &arr[high]);
+    return (i + 1);
+}
+
+void quickSort(int arr[], int low, int high) {
+    if (low < high) {
+        int pi = partition(arr, low, high);
+        quickSort(arr, low, pi - 1);
+        quickSort(arr, pi + 1, high);
+    }
+}
+
+int main() {
+    int arr[100], n, i;
+    
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+    
+    printf("Enter %d elements:\\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+    
+    quickSort(arr, 0, n - 1);
+    
+    printf("\\nSorted list in ascending order:\\n");
+    for (i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    
+    return 0;
+}`, 
+        output: `Enter number of elements: 5
+Enter 5 elements:
+50 20 40 10 30
+
+Sorted list in ascending order:
+10 20 30 40 50` 
+      },
+      9: { 
+        title: "Linear Search", 
+        code: `#include <stdio.h>
+
+int main() {
+    int arr[100], n, i, key, found = 0;
+    
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+    
+    printf("Enter %d elements:\\n", n);
+    for(i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+    
+    printf("Enter the element to search: ");
+    scanf("%d", &key);
+    
+    // Linear Search
+    for(i = 0; i < n; i++) {
+        if(arr[i] == key) {
+            printf("Element %d found at position %d.\\n", key, i + 1);
+            found = 1;
+            break;
+        }
+    }
+    
+    if(found == 0)
+        printf("Element %d not found in the array.\\n", key);
+    
+    return 0;
+}`, 
+        output: `Enter number of elements: 5
+Enter 5 elements:
+10 20 30 40 50
+Enter the element to search: 30
+Element 30 found at position 3.` 
+      },
+      10: { 
+        title: "Binary Search", 
+        code: `#include <stdio.h>
+
+int main() {
+    int arr[100], n, i, key;
+    int low, high, mid;
+    int found = 0;
+    
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+    
+    printf("Enter %d elements (in ascending order):\\n", n);
+    for(i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+    
+    printf("Enter the element to search: ");
+    scanf("%d", &key);
+    
+    low = 0;
+    high = n - 1;
+    
+    // Binary Search
+    while (low <= high) {
+        mid = (low + high) / 2;
+        
+        if (arr[mid] == key) {
+            printf("Element %d found at position %d.\\n", key, mid + 1);
+            found = 1;
+            break;
+        }
+        else if (arr[mid] < key) {
+            low = mid + 1;
+        }
+        else {
+            high = mid - 1;
+        }
+    }
+    
+    if (found == 0)
+        printf("Element %d not found in the array.\\n", key);
+    
+    return 0;
+}`, 
+        output: `Enter number of elements: 5
+Enter 5 elements (in ascending order):
+10 20 30 40 50
+Enter the element to search: 30
+Element 30 found at position 3.` 
+      },
+      11: { 
+        title: "Stack using Array", 
+        code: `#include <stdio.h>
+#define MAX 100
+
+int stack[MAX];
+int top = -1;
+
+void push(int value) {
+    if(top == MAX - 1) {
+        printf("Stack Overflow! Cannot push %d\\n", value);
+    } else {
+        top++;
+        stack[top] = value;
+        printf("%d pushed to stack.\\n", value);
+    }
+}
+
+void pop() {
+    if(top == -1) {
+        printf("Stack Underflow! Cannot pop.\\n");
+    } else {
+        printf("%d popped from stack.\\n", stack[top]);
+        top--;
+    }
+}
+
+void peek() {
+    if(top == -1) {
+        printf("Stack is empty.\\n");
+    } else {
+        printf("Top element is %d\\n", stack[top]);
+    }
+}
+
+void display() {
+    if(top == -1) {
+        printf("Stack is empty.\\n");
+    } else {
+        printf("Stack elements: ");
+        for(int i = top; i >= 0; i--) {
+            printf("%d ", stack[i]);
+        }
+        printf("\\n");
+    }
+}
+
+int main() {
+    int choice, value;
+    
+    do {
+        printf("\\n--- Stack Menu ---\\n");
+        printf("1. Push\\n2. Pop\\n3. Peek\\n4. Display\\n5. Exit\\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        
+        switch(choice) {
+            case 1:
+                printf("Enter value to push: ");
+                scanf("%d", &value);
+                push(value);
+                break;
+            case 2:
+                pop();
+                break;
+            case 3:
+                peek();
+                break;
+            case 4:
+                display();
+                break;
+            case 5:
+                printf("Exiting...\\n");
+                break;
+            default:
+                printf("Invalid choice!\\n");
+        }
+    } while(choice != 5);
+    
+    return 0;
+}`, 
+        output: `10 pushed to stack.
+20 pushed to stack.
+30 pushed to stack.
+Stack elements: 30 20 10
+Top element is 30
+30 popped from stack.
+Stack elements: 20 10
+Exiting...` 
+      },
+      12: { 
+        title: "Linear Queue", 
+        code: `#include <stdio.h>
+#define MAX 100
+
+int queue[MAX];
+int front = -1, rear = -1;
+
+int isEmpty() {
+    return front == -1 || front > rear;
+}
+
+int isFull() {
+    return rear == MAX - 1;
+}
+
+void enqueue(int value) {
+    if(isFull()) {
+        printf("Queue Overflow! Cannot insert %d\\n", value);
+        return;
+    }
+    if(front == -1) front = 0;
+    rear++;
+    queue[rear] = value;
+    printf("%d inserted into queue.\\n", value);
+}
+
+void dequeue() {
+    if(isEmpty()) {
+        printf("Queue Underflow! Cannot remove element.\\n");
+        return;
+    }
+    printf("%d removed from queue.\\n", queue[front]);
+    front++;
+}
+
+void peek() {
+    if(isEmpty()) {
+        printf("Queue is empty.\\n");
+    } else {
+        printf("Front element is %d\\n", queue[front]);
+    }
+}
+
+void display() {
+    if(isEmpty()) {
+        printf("Queue is empty.\\n");
+    } else {
+        printf("Queue elements: ");
+        for(int i = front; i <= rear; i++) {
+            printf("%d ", queue[i]);
+        }
+        printf("\\n");
+    }
+}
+
+int main() {
+    int choice, value;
+    
+    do {
+        printf("\\n--- Queue Menu ---\\n");
+        printf("1. Enqueue\\n2. Dequeue\\n3. Peek\\n4. Display\\n5. Exit\\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        
+        switch(choice) {
+            case 1:
+                printf("Enter value to enqueue: ");
+                scanf("%d", &value);
+                enqueue(value);
+                break;
+            case 2:
+                dequeue();
+                break;
+            case 3:
+                peek();
+                break;
+            case 4:
+                display();
+                break;
+            case 5:
+                printf("Exiting...\\n");
+                break;
+            default:
+                printf("Invalid choice!\\n");
+        }
+    } while(choice != 5);
+    
+    return 0;
+}`, 
+        output: `10 inserted into queue.
+20 inserted into queue.
+30 inserted into queue.
+Queue elements: 10 20 30
+Front element is 10
+10 removed from queue.
+Queue elements: 20 30
+Exiting...` 
+      },
+      13: { 
+        title: "Circular Queue", 
+        code: `#include <stdio.h>
+#define MAX 5
+
+int queue[MAX];
+int front = -1, rear = -1;
+
+int isEmpty() {
+    return front == -1;
+}
+
+int isFull() {
+    return (front == (rear + 1) % MAX);
+}
+
+void enqueue(int value) {
+    if(isFull()) {
+        printf("Queue Overflow! Cannot insert %d\\n", value);
+        return;
+    }
+    if(isEmpty()) {
+        front = 0;
+    }
+    rear = (rear + 1) % MAX;
+    queue[rear] = value;
+    printf("%d inserted into queue.\\n", value);
+}
+
+void dequeue() {
+    if(isEmpty()) {
+        printf("Queue Underflow! Cannot remove element.\\n");
+        return;
+    }
+    printf("%d removed from queue.\\n", queue[front]);
+    if(front == rear) {
+        front = rear = -1;
+    } else {
+        front = (front + 1) % MAX;
+    }
+}
+
+void peek() {
+    if(isEmpty()) {
+        printf("Queue is empty.\\n");
+    } else {
+        printf("Front element is %d\\n", queue[front]);
+    }
+}
+
+void display() {
+    if(isEmpty()) {
+        printf("Queue is empty.\\n");
+        return;
+    }
+    printf("Queue elements: ");
+    int i = front;
+    while(1) {
+        printf("%d ", queue[i]);
+        if(i == rear) break;
+        i = (i + 1) % MAX;
+    }
+    printf("\\n");
+}
+
+int main() {
+    int choice, value;
+    
+    do {
+        printf("\\n--- Circular Queue Menu ---\\n");
+        printf("1. Enqueue\\n2. Dequeue\\n3. Peek\\n4. Display\\n5. Exit\\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        
+        switch(choice) {
+            case 1:
+                printf("Enter value to enqueue: ");
+                scanf("%d", &value);
+                enqueue(value);
+                break;
+            case 2:
+                dequeue();
+                break;
+            case 3:
+                peek();
+                break;
+            case 4:
+                display();
+                break;
+            case 5:
+                printf("Exiting...\\n");
+                break;
+            default:
+                printf("Invalid choice!\\n");
+        }
+    } while(choice != 5);
+    
+    return 0;
+}`, 
+        output: `10 inserted into queue.
+20 inserted into queue.
+30 inserted into queue.
+Queue elements: 10 20 30
+Front element is 10
+10 removed from queue.
+Queue elements: 20 30
+Exiting...` 
+      },
+      14: { 
+        title: "Linear Linked List", 
+        code: `#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node* next;
+};
+
+struct Node* head = NULL;
+
+void insertAtBeginning(int value) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = value;
+    newNode->next = head;
+    head = newNode;
+    printf("%d inserted at beginning.\\n", value);
+}
+
+void insertAtEnd(int value) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = value;
+    newNode->next = NULL;
+    
+    if(head == NULL) {
+        head = newNode;
+    } else {
+        struct Node* temp = head;
+        while(temp->next != NULL) {
+            temp = temp->next;
+        }
+        temp->next = newNode;
+    }
+    printf("%d inserted at end.\\n", value);
+}
+
+void deleteNode(int value) {
+    if(head == NULL) {
+        printf("List is empty.\\n");
+        return;
+    }
+    
+    struct Node* temp = head;
+    struct Node* prev = NULL;
+    
+    if(temp != NULL && temp->data == value) {
+        head = temp->next;
+        free(temp);
+        printf("%d deleted from list.\\n", value);
+        return;
+    }
+    
+    while(temp != NULL && temp->data != value) {
+        prev = temp;
+        temp = temp->next;
+    }
+    
+    if(temp == NULL) {
+        printf("%d not found in the list.\\n", value);
+        return;
+    }
+    
+    prev->next = temp->next;
+    free(temp);
+    printf("%d deleted from list.\\n", value);
+}
+
+void displayList() {
+    if(head == NULL) {
+        printf("List is empty.\\n");
+        return;
+    }
+    struct Node* temp = head;
+    printf("Linked list: ");
+    while(temp != NULL) {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\\n");
+}
+
+int main() {
+    int choice, value;
+    
+    do {
+        printf("\\n--- Linked List Menu ---\\n");
+        printf("1. Insert at Beginning\\n2. Insert at End\\n3. Delete Node\\n4. Display List\\n5. Exit\\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        
+        switch(choice) {
+            case 1:
+                printf("Enter value to insert: ");
+                scanf("%d", &value);
+                insertAtBeginning(value);
+                break;
+            case 2:
+                printf("Enter value to insert: ");
+                scanf("%d", &value);
+                insertAtEnd(value);
+                break;
+            case 3:
+                printf("Enter value to delete: ");
+                scanf("%d", &value);
+                deleteNode(value);
+                break;
+            case 4:
+                displayList();
+                break;
+            case 5:
+                printf("Exiting...\\n");
+                break;
+            default:
+                printf("Invalid choice!\\n");
+        }
+    } while(choice != 5);
+    
+    return 0;
+}`, 
+        output: `10 inserted at beginning.
+20 inserted at end.
+5 inserted at beginning.
+Linked list: 5 -> 10 -> 20 -> NULL
+10 deleted from list.
+Linked list: 5 -> 20 -> NULL
+Exiting...` 
+      },
+      15: { 
+        title: "Doubly Linked List", 
+        code: `#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node* next;
+    struct Node* prev;
+};
+
+struct Node* head = NULL;
+
+void insertAtBeginning(int value) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = value;
+    newNode->prev = NULL;
+    newNode->next = head;
+    
+    if(head != NULL)
+        head->prev = newNode;
+    
+    head = newNode;
+    printf("%d inserted at beginning.\\n", value);
+}
+
+void insertAtEnd(int value) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = value;
+    newNode->next = NULL;
+    
+    if(head == NULL) {
+        newNode->prev = NULL;
+        head = newNode;
+    } else {
+        struct Node* temp = head;
+        while(temp->next != NULL)
+            temp = temp->next;
+        temp->next = newNode;
+        newNode->prev = temp;
+    }
+    printf("%d inserted at end.\\n", value);
+}
+
+void deleteNode(int value) {
+    if(head == NULL) {
+        printf("List is empty.\\n");
+        return;
+    }
+    
+    struct Node* temp = head;
+    
+    while(temp != NULL && temp->data != value)
+        temp = temp->next;
+    
+    if(temp == NULL) {
+        printf("%d not found in the list.\\n", value);
+        return;
+    }
+    
+    if(temp->prev != NULL)
+        temp->prev->next = temp->next;
+    else
+        head = temp->next;
+    
+    if(temp->next != NULL)
+        temp->next->prev = temp->prev;
+    
+    free(temp);
+    printf("%d deleted from list.\\n", value);
+}
+
+void displayForward() {
+    if(head == NULL) {
+        printf("List is empty.\\n");
+        return;
+    }
+    struct Node* temp = head;
+    printf("List (forward): ");
+    while(temp != NULL) {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+    printf("\\n");
+}
+
+void displayBackward() {
+    if(head == NULL) {
+        printf("List is empty.\\n");
+        return;
+    }
+    
+    struct Node* temp = head;
+    while(temp->next != NULL)
+        temp = temp->next;
+    
+    printf("List (backward): ");
+    while(temp != NULL) {
+        printf("%d ", temp->data);
+        temp = temp->prev;
+    }
+    printf("\\n");
+}
+
+int main() {
+    int choice, value;
+    
+    do {
+        printf("\\n--- Doubly Linked List Menu ---\\n");
+        printf("1. Insert at Beginning\\n2. Insert at End\\n3. Delete Node\\n4. Display Forward\\n5. Display Backward\\n6. Exit\\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        
+        switch(choice) {
+            case 1:
+                printf("Enter value to insert: ");
+                scanf("%d", &value);
+                insertAtBeginning(value);
+                break;
+            case 2:
+                printf("Enter value to insert: ");
+                scanf("%d", &value);
+                insertAtEnd(value);
+                break;
+            case 3:
+                printf("Enter value to delete: ");
+                scanf("%d", &value);
+                deleteNode(value);
+                break;
+            case 4:
+                displayForward();
+                break;
+            case 5:
+                displayBackward();
+                break;
+            case 6:
+                printf("Exiting...\\n");
+                break;
+            default:
+                printf("Invalid choice!\\n");
+        }
+    } while(choice != 6);
+    
+    return 0;
+}`, 
+        output: `10 inserted at beginning.
+20 inserted at end.
+5 inserted at beginning.
+List (forward): 5 10 20
+List (backward): 20 10 5
+10 deleted from list.
+List (forward): 5 20
+Exiting...` 
+      },
+      16: { 
+        title: "Binary Tree Insertion", 
+        code: `#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node* left;
+    struct Node* right;
+};
+
+struct Node* createNode(int value) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = value;
+    newNode->left = newNode->right = NULL;
+    return newNode;
+}
+
+struct Node* insert(struct Node* root, int value) {
+    if(root == NULL) {
+        return createNode(value);
+    }
+    
+    struct Node* queue[100];
+    int front = 0, rear = 0;
+    queue[rear++] = root;
+    
+    while(front < rear) {
+        struct Node* temp = queue[front++];
+        
+        if(temp->left == NULL) {
+            temp->left = createNode(value);
+            return root;
+        } else {
+            queue[rear++] = temp->left;
+        }
+        
+        if(temp->right == NULL) {
+            temp->right = createNode(value);
+            return root;
+        } else {
+            queue[rear++] = temp->right;
+        }
+    }
+    return root;
+}
+
+void inorder(struct Node* root) {
+    if(root != NULL) {
+        inorder(root->left);
+        printf("%d ", root->data);
+        inorder(root->right);
+    }
+}
+
+int main() {
+    struct Node* root = NULL;
+    int choice, value;
+    
+    do {
+        printf("\\n--- Binary Tree Menu ---\\n");
+        printf("1. Insert Node\\n2. Inorder Traversal\\n3. Exit\\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        
+        switch(choice) {
+            case 1:
+                printf("Enter value to insert: ");
+                scanf("%d", &value);
+                root = insert(root, value);
+                printf("%d inserted.\\n", value);
+                break;
+            case 2:
+                printf("Inorder traversal: ");
+                inorder(root);
+                printf("\\n");
+                break;
+            case 3:
+                printf("Exiting...\\n");
+                break;
+            default:
+                printf("Invalid choice!\\n");
+        }
+    } while(choice != 3);
+    
+    return 0;
+}`, 
+        output: `10 inserted.
+20 inserted.
+30 inserted.
+40 inserted.
+Inorder traversal: 40 20 10 30
+Exiting...` 
+      },
+      17: { 
+        title: "Binary Tree Deletion", 
+        code: `#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node* left;
+    struct Node* right;
+};
+
+struct Node* createNode(int value) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = value;
+    newNode->left = newNode->right = NULL;
+    return newNode;
+}
+
+void inorder(struct Node* root) {
+    if(root != NULL) {
+        inorder(root->left);
+        printf("%d ", root->data);
+        inorder(root->right);
+    }
+}
+
+struct Node* findDeepestNode(struct Node* root, struct Node** parent) {
+    struct Node* queue[100];
+    int front = 0, rear = 0;
+    queue[rear++] = root;
+    struct Node* temp;
+    
+    while(front < rear) {
+        temp = queue[front++];
+        
+        if(temp->left) {
+            *parent = temp;
+            queue[rear++] = temp->left;
+        }
+        if(temp->right) {
+            *parent = temp;
+            queue[rear++] = temp->right;
+        }
+    }
+    return temp;
+}
+
+struct Node* deleteNode(struct Node* root, int key) {
+    if(root == NULL) {
+        printf("Tree is empty.\\n");
+        return root;
+    }
+    
+    if(root->left == NULL && root->right == NULL) {
+        if(root->data == key) {
+            free(root);
+            return NULL;
+        } else
+            return root;
+    }
+    
+    struct Node* queue[100];
+    int front = 0, rear = 0;
+    queue[rear++] = root;
+    
+    struct Node* temp;
+    struct Node* keyNode = NULL;
+    struct Node* parentOfDeepest = NULL;
+    
+    while(front < rear) {
+        temp = queue[front++];
+        
+        if(temp->data == key) {
+            keyNode = temp;
+        }
+        
+        if(temp->left) queue[rear++] = temp->left;
+        if(temp->right) queue[rear++] = temp->right;
+    }
+    
+    if(keyNode != NULL) {
+        struct Node* deepest = findDeepestNode(root, &parentOfDeepest);
+        keyNode->data = deepest->data;
+        
+        if(parentOfDeepest->right == deepest)
+            parentOfDeepest->right = NULL;
+        else if(parentOfDeepest->left == deepest)
+            parentOfDeepest->left = NULL;
+        
+        free(deepest);
+        printf("%d deleted from tree.\\n", key);
+    } else {
+        printf("%d not found in tree.\\n", key);
+    }
+    
+    return root;
+}
+
+struct Node* insert(struct Node* root, int value) {
+    if(root == NULL) return createNode(value);
+    
+    struct Node* queue[100];
+    int front = 0, rear = 0;
+    queue[rear++] = root;
+    
+    while(front < rear) {
+        struct Node* temp = queue[front++];
+        
+        if(temp->left == NULL) {
+            temp->left = createNode(value);
+            return root;
+        } else queue[rear++] = temp->left;
+        
+        if(temp->right == NULL) {
+            temp->right = createNode(value);
+            return root;
+        } else queue[rear++] = temp->right;
+    }
+    return root;
+}
+
+int main() {
+    struct Node* root = NULL;
+    int choice, value;
+    
+    do {
+        printf("\\n--- Binary Tree Menu ---\\n");
+        printf("1. Insert Node\\n2. Delete Node\\n3. Inorder Traversal\\n4. Exit\\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        
+        switch(choice) {
+            case 1:
+                printf("Enter value to insert: ");
+                scanf("%d", &value);
+                root = insert(root, value);
+                printf("%d inserted.\\n", value);
+                break;
+            case 2:
+                printf("Enter value to delete: ");
+                scanf("%d", &value);
+                root = deleteNode(root, value);
+                break;
+            case 3:
+                printf("Inorder traversal: ");
+                inorder(root);
+                printf("\\n");
+                break;
+            case 4:
+                printf("Exiting...\\n");
+                break;
+            default:
+                printf("Invalid choice!\\n");
+        }
+    } while(choice != 4);
+    
+    return 0;
+}`, 
+        output: `10 inserted.
+20 inserted.
+30 inserted.
+40 inserted.
+Inorder traversal: 40 20 10 30
+20 deleted from tree.
+Inorder traversal: 40 30 10
+Exiting...` 
+      },
+      18: { 
+        title: "Binary Tree Searching", 
+        code: `#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node* left;
+    struct Node* right;
+};
+
+struct Node* createNode(int value) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = value;
+    newNode->left = newNode->right = NULL;
+    return newNode;
+}
+
+struct Node* insert(struct Node* root, int value) {
+    if(root == NULL) return createNode(value);
+    
+    struct Node* queue[100];
+    int front = 0, rear = 0;
+    queue[rear++] = root;
+    
+    while(front < rear) {
+        struct Node* temp = queue[front++];
+        
+        if(temp->left == NULL) {
+            temp->left = createNode(value);
+            return root;
+        } else queue[rear++] = temp->left;
+        
+        if(temp->right == NULL) {
+            temp->right = createNode(value);
+            return root;
+        } else queue[rear++] = temp->right;
+    }
+    
+    return root;
+}
+
+int search(struct Node* root, int key) {
+    if(root == NULL) return 0;
+    if(root->data == key) return 1;
+    return search(root->left, key) || search(root->right, key);
+}
+
+void inorder(struct Node* root) {
+    if(root != NULL) {
+        inorder(root->left);
+        printf("%d ", root->data);
+        inorder(root->right);
+    }
+}
+
+int main() {
+    struct Node* root = NULL;
+    int choice, value;
+    
+    do {
+        printf("\\n--- Binary Tree Menu ---\\n");
+        printf("1. Insert Node\\n2. Search Node\\n3. Inorder Traversal\\n4. Exit\\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        
+        switch(choice) {
+            case 1:
+                printf("Enter value to insert: ");
+                scanf("%d", &value);
+                root = insert(root, value);
+                printf("%d inserted.\\n", value);
+                break;
+            case 2:
+                printf("Enter value to search: ");
+                scanf("%d", &value);
+                if(search(root, value))
+                    printf("%d found in the tree.\\n", value);
+                else
+                    printf("%d not found in the tree.\\n", value);
+                break;
+            case 3:
+                printf("Inorder traversal: ");
+                inorder(root);
+                printf("\\n");
+                break;
+            case 4:
+                printf("Exiting...\\n");
+                break;
+            default:
+                printf("Invalid choice!\\n");
+        }
+    } while(choice != 4);
+    
+    return 0;
+}`, 
+        output: `10 inserted.
+20 inserted.
+30 inserted.
+20 found in the tree.
+40 not found in the tree.
+Inorder traversal: 20 10 30
+Exiting...` 
+      },
+      19: { 
+        title: "Graph Traversal (DFS & BFS)", 
+        code: `#include <stdio.h>
+#include <stdlib.h>
+#define MAX 10
+
+int graph[MAX][MAX];
+int visited[MAX];
+int n;
+
+void DFS(int v) {
+    printf("%d ", v);
+    visited[v] = 1;
+    for(int i = 0; i < n; i++) {
+        if(graph[v][i] && !visited[i])
+            DFS(i);
+    }
+}
+
+void BFS(int start) {
+    int queue[MAX], front = 0, rear = 0;
+    for(int i = 0; i < n; i++) visited[i] = 0;
+    queue[rear++] = start;
+    visited[start] = 1;
+    
+    while(front < rear) {
+        int v = queue[front++];
+        printf("%d ", v);
+        for(int i = 0; i < n; i++) {
+            if(graph[v][i] && !visited[i]) {
+                queue[rear++] = i;
+                visited[i] = 1;
+            }
+        }
+    }
+}
+
+int main() {
+    int choice, u, v;
+    
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+    
+    for(int i = 0; i < n; i++)
+        for(int j = 0; j < n; j++)
+            graph[i][j] = 0;
+    
+    printf("Enter edges (u v), -1 -1 to stop:\\n");
+    while(1) {
+        scanf("%d %d", &u, &v);
+        if(u == -1 && v == -1) break;
+        if(u >= n || v >= n || u < 0 || v < 0) {
+            printf("Invalid edge. Try again.\\n");
+            continue;
+        }
+        graph[u][v] = 1;
+        graph[v][u] = 1;
+    }
+    
+    do {
+        printf("\\n--- Graph Traversal Menu ---\\n");
+        printf("1. DFS\\n2. BFS\\n3. Exit\\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        
+        switch(choice) {
+            case 1:
+                for(int i = 0; i < n; i++) visited[i] = 0;
+                printf("DFS traversal: ");
+                DFS(0);
+                printf("\\n");
+                break;
+            case 2:
+                printf("BFS traversal: ");
+                BFS(0);
+                printf("\\n");
+                break;
+            case 3:
+                printf("Exiting...\\n");
+                break;
+            default:
+                printf("Invalid choice!\\n");
+        }
+    } while(choice != 3);
+    
+    return 0;
+}`, 
+        output: `DFS traversal: 0 1 2 3
+BFS traversal: 0 1 2 3
+Exiting...` 
+      }
+    };
+
+    function showProgram(n) {
+      const prog = programs[n] || { 
+        title: `Program ${n}`, 
+        code: "// Code not available", 
+        output: "Output not available" 
+      };
+      document.getElementById('program-title').innerText = prog.title;
+      document.getElementById('code-display').innerText = prog.code;
+      document.getElementById('output-box').innerText = prog.output;
+    }
+  </script>
+</body>
+</html>
